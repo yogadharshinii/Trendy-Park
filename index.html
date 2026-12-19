@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trendy Park</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaff;
+    color: #49313e;
+}
+.navbar {
+    min-height: 90px;
+    padding: 10px 30px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    margin-right: 30px;
+}
+
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 23px;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar-nav .nav-link {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 12px 10px;
+}
+.nav-link {
+    color: #55343b;
+    font-size: 18px;
+    padding: 15px 18px;
+    font-weight: 500;
+}
+.nav-link:hover {
+    color: #c06b7b;
+}
+.search-box {
+    border-radius: 20px;
+    border: 1px solid #c99da3;
+}
+.cart-btn {
+    background-color: #793e49;
+    color: white;
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-decoration: none;
+    margin-left: 10px;
+    font-size: 16px;
+    font-weight:600;
+}
+.cart-btn:hover {
+    background-color: #b76e79;
+    color: white;
+}
+.account-btn {
+    border: 1px solid #793e49;
+    color: #793e49;
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-decoration: none;
+    margin-left: 10px;
+    font-weight: 600;
+}
+.account-btn:hover {
+    background-color: #793e49;
+    color: white;
+}
+.category-card {
+border:none;
+border-radius:12px;
+overflow:hidden;
+transition:0.3s;
+}
+.category-card img {
+height:250px;
+object-fit:cover;
+}
+.category-card:hover {
+transform:scale(1.04);
+}
+.category-card .card-title {
+color:#704d46;
+font-weight:bold;
+}
+.shop-btn {
+background-color:#704d46;
+color:white;
+border:none;
+}
+.shop-btn:hover {
+background-color:#c18b7b;
+color:white;
+}
+/* CAROUSEL DESIGN */
+.carousel-item img {
+height:450px;
+width:100%;
+object-fit:cover;
+}
+.carousel-caption {
+background:rgba(60,35,35,0.4);
+padding:20px;
+border-radius:12px;
+bottom:60px;
+}
+.carousel-caption h1 {
+font-size:40px;
+font-weight:bold;
+color:white;
+}
+.carousel-caption p {
+font-size:18px;
+color:white;
+}
+.carousel-caption .btn {
+color:#704d46;
+border-radius:25px;
+padding:10px 25px;
+}
+.section-title {
+    font-family: 'Cinzel', serif;
+    color: #702b50;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #806a79;
+    margin-bottom: 35px;
+}
+
+/* PRODUCT CARDS */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 15px rgba(112,43,80,0.10);
+    transition: 0.3s;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 22px rgba(112,43,80,0.18);
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-card .card-body {
+    padding: 17px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #49313e;
+}
+
+.price {
+    color: #702b50;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.discount {
+    color: #b76e79;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rating {
+    color: #d49a36;
+}
+
+.shop-btn {
+    background: #702b50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: #b76e79;
+    color: white;
+}
+
+.wishlist {
+    color: #b76e79;
+    font-size: 23px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+/* NEW ARRIVALS */
+.new-badge {
+    background: #702b50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+/* OFFER BANNER */
+.offer-banner {
+    background: linear-gradient(100deg, #e5d5e8, #c7b1d5, #e8cbd9);
+    padding: 65px 20px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.offer-banner h2 {
+    font-family: 'Cinzel', serif;
+    color: #702b50;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* OCCASION CARDS */
+.occasion-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.occasion-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.occasion-card:hover img {
+    transform: scale(1.08);
+}
+
+.occasion-card h5 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(73,49,62,0.75);
+    color: white;
+    padding: 17px;
+    text-align: center;
+    margin: 0;
+}
+
+/* WHY CHOOSE US */
+.feature-box {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(112,43,80,0.09);
+}
+
+.feature-box i {
+    font-size: 35px;
+    color: #b76e79;
+    margin-bottom: 12px;
+}
+
+.feature-box h5 {
+    color: #702b50;
+    font-weight: 600;
+}
+
+/* CUSTOMER REVIEWS */
+.review-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(112,43,80,0.10);
+    height: 100%;
+}
+
+.review-stars {
+    color: #d49a36;
+    font-size: 20px;
+}
+
+/* NEWSLETTER */
+.newsletter {
+    background: #eee2ef;
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.newsletter input {
+    max-width: 400px;
+    padding: 12px;
+    border: 1px solid #c9a9bd;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+.footer {
+    background: #49313e;
+    color: white;
+    padding: 45px 20px 20px;
+}
+
+.footer h5 {
+    color: #edc9dc;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 18px;
+}
+
+.footer a {
+    color: #f5eaf1;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: #e6a9c4;
+}
+
+.footer .social-icons a {
+    display: inline-block;
+    font-size: 22px;
+    margin-right: 15px;
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+<div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+    <img src="trendypark-logo.png.jpeg" alt="Trendy Park Logo" class="brand-logo">
+    <span class="brand-name">TRENDY PARK</span>
+</a>
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="newarrivals.html">New Arrivals</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="western.html">Western Wear</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="traditional.html">Traditional Wear</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="accessories.html">Accessories</a>
+</li>
+</ul>
+<form class="d-flex">
+<input class="form-control search-box"
+type="search" placeholder="Search your style...">
+<a href="cart.html" class="cart-btn">
+<i class="bi bi-cart3"></i>Cart
+</a>
+<a href="register.html" class="account-btn">
+<i class="bi bi-person-circle"></i>Account
+<span id="uni"></span>
+</a>
+</div>
+</div>
+</nav>
+
+<!-- HOME PAGE IMAGE CAROUSEL -->
+<div id="trendyCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+<div class="carousel-indicators">
+<button type="button" data-bs-target="#trendyCarousel" data-bs-slide-to="0" class="active"></button>
+<button type="button" data-bs-target="#trendyCarousel" data-bs-slide-to="1"></button>
+<button type="button" data-bs-target="#trendyCarousel" data-bs-slide-to="2"></button>
+<button type="button" data-bs-target="#trendyCarousel" data-bs-slide-to="3"></button>
+</div>
+<div class="carousel-inner">
+<div class="carousel-item active">
+<img src="slide14.jpeg" class="d-block w-100" alt="Fashion Collection">
+<div class="carousel-caption">
+<h1>Discover Your Style</h1>
+<p>Explore the latest fashion trends.</p>
+<a href="newarrivals.html" class="btn btn-light">Shop Now</a>
+</div>
+</div>
+<div class="carousel-item">
+<img src="slide41.jpeg" class="d-block w-100" alt="Ethnic Wear">
+<div class="carousel-caption">
+<h1>Elegance Never Goes Out of Style</h1>
+<p>Beautiful outfits for every occasion.</p>
+<a href="traditional.html" class="btn btn-light">Explore Now</a>
+</div>
+</div>
+<div class="carousel-item">
+<img src="slide2.jpeg" class="d-block w-100" alt="Western Wear">
+<div class="carousel-caption">
+<h1>Be Trendy. Be Unique.</h1>
+<p>Discover your favourite western styles.</p>
+<a href="western.html" class="btn btn-light">Shop Now</a>
+</div>
+</div>
+<div class="carousel-item">
+<img src="slide3.jpeg" class="d-block w-100" alt="Fashion Accessories">
+<div class="carousel-caption">
+<h1>Complete Your Look</h1>
+<p>Find beautiful accessories at Trendy Park.</p>
+<a href="accessories.html" class="btn btn-light">Explore Collection</a>
+</div>
+</div>
+</div>
+<button class="carousel-control-prev" type="button" data-bs-target="#trendyCarousel" data-bs-slide="prev">
+<span class="carousel-control-prev-icon"></span>
+</button>
+<button class="carousel-control-next" type="button" data-bs-target="#trendyCarousel" data-bs-slide="next">
+<span class="carousel-control-next-icon"></span>
+</button>
+</div>
+<!-- SHOPPING COLLECTION CARDS -->
+<div class="container mt-5" id="collections">
+<h2 class="heading">Explore Our Collections</h2>
+<div class="row g-4">
+<div class="col-md-3 col-sm-6">
+<div class="card shadow-sm category-card">
+<img src="ethnic.jpeg" class="card-img-top" alt="Ethnic Wear">
+<div class="card-body text-center">
+<h5 class="card-title">Ethnic Wear</h5>
+<p>Traditional elegance for every occasion.</p>
+<a href="traditional.html" class="btn shop-btn">Explore</a>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="card shadow-sm category-card">
+<img src="western.jpeg" class="card-img-top" alt="Western Wear">
+<div class="card-body text-center">
+<h5 class="card-title">Western Wear</h5>
+<p>Modern styles for trendy looks.</p>
+<a href="western.html" class="btn shop-btn">Explore</a>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="card shadow-sm category-card">
+<img src="sarees.jpeg" class="card-img-top" alt="Sarees">
+<div class="card-body text-center">
+<h5 class="card-title">Sarees</h5>
+<p>Beautiful designs with timeless charm.</p>
+<a href="traditional.html" class="btn shop-btn">Explore</a>
+</div>
+</div>
+</div>
+<div class="col-md-3 col-sm-6">
+<div class="card shadow-sm category-card">
+<img src="accessories.jpeg" class="card-img-top" alt="Accessories">
+<div class="card-body text-center">
+<h5 class="card-title">Accessories</h5>
+<p>Complete your look with elegance.</p>
+<a href="accessories.html" class="btn shop-btn">Explore</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- SPECIAL OFFERS -->
+<section class="container py-4" id="offers">
+<div class="offer-banner">
+<h2>STYLE MORE. SPEND LESS.</h2>
+<p>Discover beautiful fashion at special prices!</p>
+<h4 class="text-dark">UP TO 25% OFF</h4>
+<a href="#trending" class="btn shop-btn mt-3">SHOP THE SALE</a>
+</div>
+</section>
+
+<!-- SHOP BY OCCASION -->
+<section class="container py-5" id="occasion">
+<h2 class="section-title">Shop By Occasion</h2>
+<p class="section-subtitle">Find your perfect look for every moment</p>
+<div class="row g-4">
+<div class="col-6 col-md-3">
+<div class="occasion-card">
+<img src="C:\Users\Yoga dharshini\OneDrive\Pictures\wedding.jpeg" alt="Wedding wear">
+<h5>Wedding & Festive</h5>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="occasion-card">
+<img src="C:\Users\Yoga dharshini\OneDrive\Pictures\casual.jpeg" alt="Casual wear">
+<h5>Casual Wear</h5>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="occasion-card">
+<img src="C:\Users\Yoga dharshini\OneDrive\Pictures\party.jpeg" alt="Party wear">
+<h5>Party Wear</h5>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="occasion-card">
+<img src="C:\Users\Yoga dharshini\OneDrive\Pictures\festive.jpeg" alt="Festive wear">
+<h5>Festive Wear</h5>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="container py-5">
+<h2 class="section-title">Why Choose Trendy Park?</h2>
+<p class="section-subtitle">A beautiful shopping experience awaits you</p>
+<div class="row g-4">
+<div class="col-6 col-md-3">
+<div class="feature-box">
+<i class="bi bi-truck"></i>
+<h5>Fast Delivery</h5>
+<p>Reliable delivery service.</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="feature-box">
+<i class="bi bi-shield-check"></i>
+<h5>Secure Shopping</h5>
+<p>Safe shopping experience.</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="feature-box">
+<i class="bi bi-arrow-repeat"></i>
+<h5>Easy Returns</h5>
+<p>Simple return process.</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="feature-box">
+<i class="bi bi-heart"></i>
+<h5>Quality Fashion</h5>
+<p>Style with elegance.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<footer class="footer">
+<div class="container">
+<div class="row g-4">
+<div class="col-md-3">
+<h5>TRENDY PARK</h5>
+<p>Your style, your identity. Discover fashion with elegance.</p>
+</div>
+<div class="col-md-3">
+<h5>About Us</h5>
+<a href="#about">Our Story</a>
+<a href="#contact">Contact Us</a>
+</div>
+<div class="col-md-3">
+<h5>Shop</h5>
+<a href="#newarrivals">New Arrivals</a>
+<a href="#trending">Trending Now</a>
+<a href="#occasion">Shop By Occasion</a>
+</div>
+<div class="col-md-3">
+<h5>Customer Care</h5>
+<a href="#contact">FAQs</a>
+<a href="#contact">Return Policy</a>
+<a href="#contact">Privacy Policy</a>
+</div>
+</div>
+<hr>
+<div class="social-icons text-center">
+<a href="#"><i class="bi bi-instagram"></i></a>
+<a href="#"><i class="bi bi-facebook"></i></a>
+<a href="#"><i class="bi bi-pinterest"></i></a>
+</div>
+<p class="text-center mt-3 mb-0">© 2026 Trendy Park. All Rights Reserved.</p>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    var a=localStorage.getItem("userEmail");
+    if(a!=null){
+    document.getElementById("uni").innerText="Welcome "+a;
+    }
+         console.log(a)
+
+</script>
+</body>
+</html>
