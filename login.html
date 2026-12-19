@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendy Park - Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;background-image:url("logo.jpeg");background-size:cover;background-position:center;background-repeat:no-repeat;}
+.login-box{width:380px;padding:35px;text-align:center;background:rgba(255,255,255,0.25);backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,0.6);border-radius:25px;box-shadow:0 8px 32px rgba(80,40,30,0.3);}
+.logo{width:110px;height:110px;object-fit:contain;margin-bottom:10px;}
+h1{color:#704C45;font-size:30px;letter-spacing:2px;margin-bottom:8px;}
+.subtitle{color:#704C45;margin-bottom:25px;}
+.input-box{text-align:left;margin-bottom:18px;}
+label{color:#704C45;font-weight:bold;display:block;margin-bottom:7px;}
+input{width:100%;padding:13px;border:1px solid #D8BFA5;border-radius:10px;outline:none;background:rgba(255,255,255,0.7);}
+input:focus{border:2px solid #B88978;}
+.error{color:red;font-size:13px;margin-top:5px;display:block;}
+.options{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:22px;color:#704C45;}
+.options input{width:auto;}
+a{color:#704C45;text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{width:100%;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,#B88978,#704C45);color:white;font-size:17px;font-weight:bold;cursor:pointer;}
+button:hover{background:#704C45;transform:scale(1.03);}
+.guest{margin-top:18px;}
+.register{margin-top:20px;color:#704C45;}
+</style>
+</head>
+<body>
+<div class="login-box">
+<img src="trendypark-logo.png.jpeg" class="logo" alt="Trendy Park Logo">
+<h1>TRENDY PARK</h1>
+<p class="subtitle">Welcome Back!</p>
+<form id="loginForm" novalidate>
+<div class="input-box">
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Enter your email">
+<span class="error" id="emailError"></span>
+</div>
+<div class="input-box">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter your password">
+<span class="error" id="passwordError"></span>
+</div>
+<div class="options">
+<label><input type="checkbox"> Remember Me</label>
+<a href="#">Forgot Password?</a>
+</div>
+<button type="submit">LOGIN</button>
+</form>
+<p class="guest"><a href="index.html">Continue as Guest</a></p>
+<p class="register">Don't have an account? <a href="register.html"><b>Create Account</b></a></p>
+</div>
+<script>
+var e1=document.getElementById("email");
+var e2=document.getElementById("password");
+var e3=document.getElementById("emailError");
+var e4=document.getElementById("passwordError");
+var e5=document.getElementById("loginForm");
+
+e5.addEventListener("submit",function(event){
+event.preventDefault();
+
+if(e1.value==""){
+e3.innerText="Please fill the required field";
+}
+else{
+e3.innerText="";
+}
+
+if(e2.value==""){
+e4.innerText="Please fill the required field";
+}
+else{
+e4.innerText="";
+}
+
+if(e1.value.trim()!="" && e2.value.trim()!="" && e1.checkValidity()){
+localStorage.setItem("userEmail",e1.value);
+localStorage.setItem("loginStatus","loggedIn");
+window.location.href="index.html";
+}
+});
+
+e1.addEventListener("input",function(){
+e3.innerText="";
+});
+
+e2.addEventListener("input",function(){
+e4.innerText="";
+});
+</script>
+</body>
+</html>

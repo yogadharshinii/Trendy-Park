@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trendy Park - Create Account</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+    background-image: url("logo.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.register {
+    width: 420px;
+    padding: 30px;
+    margin: 20px;
+    text-align: center;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 25px;
+    box-shadow: 0 8px 32px rgba(80,40,30,0.3);
+}
+.logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+h1 {
+    color: #704C45;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+h2 {
+    color: #704C45;
+    margin-top: 12px;
+}
+p {
+    color: #704C45;
+    margin-top: 10px;
+}
+label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    color: #704C45;
+    font-weight: bold;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8BFA5;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.7);
+}
+input:focus,
+select:focus,
+textarea:focus {
+    border: 2px solid #B88978;
+    outline: none;
+}
+.gender {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    color: #704C45;
+}
+.gender label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-weight: normal;
+}
+.gender input {
+    accent-color: #704C45;
+}
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8BFA5;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    color: #704C45;
+}
+textarea {
+    width: 100%;
+    height: 75px;
+    padding: 12px;
+    border: 1px solid #D8BFA5;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+    resize: vertical;
+}
+.terms {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: #704C45;
+    font-size: 13px;
+}
+.terms label {
+    margin: 0;
+    font-weight: normal;
+}
+.terms input {
+    accent-color: #704C45;
+}
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+
+    background: linear-gradient(
+        135deg, #B88978, #704C45
+    );
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #704C45;
+    transform: scale(1.03);
+}
+a {
+    color: #704C45;
+    text-decoration: none;
+    font-weight: bold;
+}
+a:hover {
+    text-decoration: underline;
+}
+.login {
+    margin-top: 20px;
+}
+@media (max-width: 450px) {
+    .register {
+        width: 90%;
+        padding: 25px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="register">
+    <img src= "C:\Users\Yoga dharshini\OneDrive\Pictures\logo.jpeg" class="logo" alt="Trendy Park Logo">
+    <h1>TRENDY PARK</h1>
+    <h2>Create Your Account</h2>
+    <p>Join the Trendy Park Family!</p>
+    <form action="login.html">
+        <label>Your Name</label>
+        <input type="text"
+        placeholder="Enter your name"  required>
+        <label>Email Address</label>
+        <input type="email"
+        placeholder="Enter your email" required>
+        <label>Mobile Number</label>
+        <input type="tel"
+        placeholder="Enter mobile number" pattern="[0-9]{10}" required>
+        <label>Password</label>
+        <input type="password"
+        placeholder="Create password" minlength="8"  required>
+        <label>Confirm Password</label>
+        <input type="password" placeholder="Confirm password" minlength="8" required>
+        <label>Gender</label>
+        <div class="gender">
+            <label>
+                <input type="radio" name="gender" value="Female">  Female
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Male"> Male
+            </label>
+            <label>
+                <input type="radio" name="gender" value="Other"> Other
+            </label>
+        </div>
+        <label>Favourite Collection</label>
+        <select required>
+            <option value="">Select Collection</option>
+            <option>Chudithar</option>
+            <option>Western Wear</option>
+            <option>Sarees</option>
+            <option>Tops</option>
+            <option>Earrings</option>
+            <option>Chains</option>
+        </select>
+        <label>City</label>
+        <input type="text" placeholder="Enter your city" required>
+        <label>Delivery Address</label>
+        <textarea  placeholder="Enter your delivery address"  required></textarea>
+        <div class="terms">
+            <input type="checkbox" required>
+            <label>
+                I agree to the Terms and Conditions
+            </label>
+        </div>
+        <button type="submit"> CREATE ACCOUNT</button>
+    </form>
+    <p class="login">
+        Already have an account?
+        <a href="login.html">Login Here</a>
+    </p>
+</div>
+</body>
+</html>
